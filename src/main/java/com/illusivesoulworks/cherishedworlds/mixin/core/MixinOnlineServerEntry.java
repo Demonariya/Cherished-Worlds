@@ -60,7 +60,9 @@ public abstract class MixinOnlineServerEntry {
         if (event.button() == 0 && StarWidgetRenderer.isOverStar(event.x(), event.y(), this.cherishedworlds$lastStarX, this.cherishedworlds$lastStarY)) {
             FavoritesService.getInstance().toggleServerFavorite(this.serverData);
             StarWidgetRenderer.playToggleSound();
-            this.screen.refreshServerList();
+            if (this.screen instanceof AccessorJoinMultiplayerScreen accessor) {
+                accessor.cherishedworlds$invokeRefreshServerList();
+            }
             cir.setReturnValue(true);
         }
     }

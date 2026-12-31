@@ -90,8 +90,12 @@ public final class StarWidgetRenderer {
 
     /**
      * Plays the native UI click sound when toggling a favorite.
+     * Minecraft 26.4 removed the 2-arg {@code forUI(Holder, float)} overload in favor of
+     * {@code forUI(Holder, float pitch, float volume)} (vanilla button volume is {@code 0.25F}).
      */
     public static void playToggleSound() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        Minecraft.getInstance().getSoundManager().play(
+            SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F)
+        );
     }
 }

@@ -4,6 +4,7 @@
   "package": "com.illusivesoulworks.cherishedworlds.mixin.core",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "AccessorJoinMultiplayerScreen",
     "AccessorSelectWorldScreen",
     "AccessorWorldSelectionList",
     "MixinSelectWorldScreen",
