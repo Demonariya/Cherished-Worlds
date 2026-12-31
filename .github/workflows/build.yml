@@ -1,81 +1,48 @@
-name: Build Cherished Worlds (Minecraft 26.4)
+name: Build
 
 on:
   push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'build.gradle'
-      - 'settings.gradle'
-      - 'gradle.properties'
-      - 'gradle/**'
-      - '.github/workflows/build.yml'
+    branches: [ main, master ]
   pull_request:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'build.gradle'
-      - 'settings.gradle'
-      - 'gradle.properties'
-      - 'gradle/**'
-      - '.github/workflows/build.yml'
+    branches: [ main, master ]
   workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: cherishedworlds-build-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   build:
-    name: Build Minecraft 26.4 mod
     runs-on: ubuntu-latest
-    timeout-minutes: 30
 
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Set up Java 25
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v4
         with:
-          distribution: temurin
+          distribution: 'temurin'
           java-version: '25'
 
       - name: Set up Gradle 9.9.4
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.9.4'
 
-      - name: Show toolchain versions
-        run: |
-          java --version
-          gradle --version
-
-      - name: Build mod
+      - name: Build with Gradle
         run: gradle --no-daemon clean build
 
-      - name: Verify release JAR
-        id: verify
-        shell: bash
+      - name: Verify mod JAR exists
         run: |
-          set -euo pipefail
           JAR="build/libs/cherishedworlds-fabric-19.0.0+26.4.jar"
-          test -s "$JAR"
-          echo "jar_path=$JAR" >> "$GITHUB_OUTPUT"
-          echo "## Build successful" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Minecraft: 26.4" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Java: 25" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Gradle: 9.9.4" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Artifact: `$JAR`" >> "$GITHUB_STEP_SUMMARY"
-          sha256sum "$JAR" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ ! -f "$JAR" ]; then
+            echo "ERROR: Expected JAR not found at $JAR"
+            ls -la build/libs || true
+            exit 1
+          fi
+          echo "Found mod JAR: $JAR"
+          jar tf "$JAR" | head -n 50
 
-      - name: Upload Minecraft 26.4 JAR
-        uses: actions/upload-artifact@v7
+      - name: Upload mod JAR artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: cherishedworlds-fabric-26.4
-          path: ${{ steps.verify.outputs.jar_path }}
+          name: cherishedworlds-fabric-19.0.0+26.4
+          path: build/libs/cherishedworlds-fabric-19.0.0+26.4.jar
           if-no-files-found: error
-          retention-days: 30

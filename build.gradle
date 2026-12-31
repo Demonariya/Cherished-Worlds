@@ -62,8 +62,9 @@ jar {
 }
 
 loom {
-    splitEnvironmentSourceSets()
-
+    // Do NOT call splitEnvironmentSourceSets() here:
+    // Cherished Worlds is a client-only mod whose sources live in src/main/java.
+    // Enabling splitEnvironmentSourceSets() strips net.minecraft.client.* from compileJava.
     mods {
         'cherishedworlds' {
             sourceSet sourceSets.main
