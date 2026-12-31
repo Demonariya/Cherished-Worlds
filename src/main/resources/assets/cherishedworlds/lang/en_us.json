@@ -1,0 +1,11 @@
+{
+  "cherishedworlds.gui.favorite": "Add to favorites",
+  "cherishedworlds.gui.unfavorite": "Remove from favorites",
+  "cherishedworlds.gui.favorite_world": "Favorite world",
+  "cherishedworlds.gui.unfavorite_world": "Unfavorite world",
+  "cherishedworlds.gui.favorite_server": "Favorite server",
+  "cherishedworlds.gui.unfavorite_server": "Unfavorite server",
+  "cherishedworlds.gui.delete_protected": "Cannot delete a favorited world. Unfavorite it first.",
+  "cherishedworlds.narration.star_favorited": "Favorited. Press to remove from favorites.",
+  "cherishedworlds.narration.star_unfavorited": "Not favorited. Press to add to favorites."
+}

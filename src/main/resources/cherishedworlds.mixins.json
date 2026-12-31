@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.illusivesoulworks.cherishedworlds.mixin.core",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AccessorSelectWorldScreen",
+    "AccessorWorldSelectionList",
+    "MixinSelectWorldScreen",
+    "MixinWorldSelectionList",
+    "MixinWorldListEntry",
+    "MixinJoinMultiplayerScreen",
+    "MixinServerSelectionList",
+    "MixinOnlineServerEntry"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

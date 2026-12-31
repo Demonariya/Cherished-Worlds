@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "cherishedworlds",
+  "version": "${version}",
+  "name": "Cherished Worlds",
+  "description": "Favorite, pin, and bookmark single-player worlds and multiplayer servers to keep them at the top of the list and protect favorite worlds from accidental deletion.",
+  "authors": [
+    "TheIllusiveC4",
+    "Illusive Soulworks"
+  ],
+  "contact": {
+    "homepage": "https://github.com/illusivesoulworks/cherishedworlds",
+    "sources": "https://github.com/illusivesoulworks/cherishedworlds",
+    "issues": "https://github.com/illusivesoulworks/cherishedworlds/issues"
+  },
+  "license": "LGPL-3.0-or-later",
+  "icon": "assets/cherishedworlds/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.illusivesoulworks.cherishedworlds.CherishedWorldsMod"
+    ]
+  },
+  "mixins": [
+    "cherishedworlds.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "=${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": ">=${fabric_api_version}"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/illusivesoulworks"
+      }
+    }
+  }
+}
